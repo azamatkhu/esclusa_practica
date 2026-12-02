@@ -1,12 +1,18 @@
 extends Node2D
 
+@export var jugador: CharacterBody2D
+
 var activaciones: int = 0
 var baterias: int = 0
 var terminado: bool = false
 
 func _ready() -> void:
+	$GameOver.hide()
+	
 	for bateria: Area2D in [$BateriaA, $BateriaB]:
 		bateria.body_entered.connect(_recoger_bateria.bind(bateria))
+	jugador.jugador_muerto.connect(_mostrar_mensaje)
+		
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("reiniciar"):
@@ -36,3 +42,6 @@ func _on_salida_body_entered(_cuerpo: Node2D) -> void:
 
 func _actualizar_marcador() -> void:
 	$Marcador.text = "Baterías %d/2     ·     Activaciones %d" % [baterias, activaciones]
+
+func _mostrar_mensaje() -> void:
+	$GameOver.show()

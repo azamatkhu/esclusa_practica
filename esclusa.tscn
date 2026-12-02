@@ -11,19 +11,19 @@ size = Vector2(856, 14)
 size = Vector2(856, 14)
 
 [sub_resource type="RectangleShape2D" id="Oeste"]
-size = Vector2(14, 328)
+size = Vector2(14, 216)
 
 [sub_resource type="RectangleShape2D" id="Este"]
-size = Vector2(14, 328)
+size = Vector2(14, 216)
 
 [sub_resource type="RectangleShape2D" id="MuroNorte"]
-size = Vector2(20, 108)
+size = Vector2(20, 45)
 
 [sub_resource type="RectangleShape2D" id="MuroSur"]
-size = Vector2(20, 124)
+size = Vector2(20, 45)
 
 [sub_resource type="RectangleShape2D" id="Obstaculo"]
-size = Vector2(156, 22)
+size = Vector2(38, 139)
 
 [sub_resource type="RectangleShape2D" id="Puerta"]
 size = Vector2(20, 96)
@@ -43,19 +43,40 @@ size = Vector2(25, 36)
 [sub_resource type="RectangleShape2D" id="Dron"]
 size = Vector2(28, 24)
 
-[sub_resource type="RectangleShape2D" id="Jugador"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q1sl0"]
 size = Vector2(28, 28)
 
-[node name="Esclusa" type="Node2D" unique_id=1924400356]
+[sub_resource type="RectangleShape2D" id="Jugador"]
+size = Vector2(24, 24)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6u4tv"]
+font_size = 32
+font_color = Color(1, 0, 0, 1)
+
+[node name="Esclusa" type="Node2D" unique_id=1924400356 node_paths=PackedStringArray("jugador")]
 script = ExtResource("1")
+jugador = NodePath("Jugador")
 
 [node name="Sala" type="Polygon2D" parent="." unique_id=68409126]
-position = Vector2(460, 308)
+position = Vector2(460, 309)
 color = Color(0.1, 0.16, 0.23, 1)
-polygon = PackedVector2Array(-428, -164, 428, -164, 428, 164, -428, 164)
+polygon = PackedVector2Array(-428, -164, 428, -164, 428, 164, -428, 164, -428, -125.006805, -428, -143.1886)
 
 [node name="RutaDron" type="Polygon2D" parent="." unique_id=1376184906]
-position = Vector2(525, 290)
+position = Vector2(525, 302.5)
+scale = Vector2(1, 0.590909)
+color = Color(0.4, 0.5, 0.6, 1)
+polygon = PackedVector2Array(-1, -121, 1, -121, 1, 121, -1, 121)
+
+[node name="RutaDron2" type="Polygon2D" parent="." unique_id=1022152774]
+position = Vector2(146, 299)
+scale = Vector2(1, 0.66115695)
+color = Color(0.4, 0.5, 0.6, 1)
+polygon = PackedVector2Array(-1, -121, 1, -121, 1, 121, -1, 121)
+
+[node name="RutaDron3" type="Polygon2D" parent="." unique_id=383755398]
+position = Vector2(276, 297)
+scale = Vector2(1, 0.5950414)
 color = Color(0.4, 0.5, 0.6, 1)
 polygon = PackedVector2Array(-1, -121, 1, -121, 1, 121, -1, 121)
 
@@ -64,9 +85,11 @@ position = Vector2(460, 144)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="Norte" unique_id=1200088226]
+position = Vector2(1, 56)
 shape = SubResource("Norte")
 
 [node name="Dibujo" type="Polygon2D" parent="Norte" unique_id=1085489535]
+position = Vector2(-2, 56)
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-428, -7, 428, -7, 428, 7, -428, 7)
 
@@ -75,9 +98,11 @@ position = Vector2(460, 472)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="Sur" unique_id=142277130]
+position = Vector2(0, -70)
 shape = SubResource("Sur")
 
 [node name="Dibujo" type="Polygon2D" parent="Sur" unique_id=953981307]
+position = Vector2(4, -71)
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-428, -7, 428, -7, 428, 7, -428, 7)
 
@@ -86,9 +111,12 @@ position = Vector2(32, 308)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="Oeste" unique_id=1661354019]
+position = Vector2(0, -7)
 shape = SubResource("Oeste")
 
 [node name="Dibujo" type="Polygon2D" parent="Oeste" unique_id=246953275]
+position = Vector2(0, -7.5)
+scale = Vector2(1, 0.65548784)
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-7, -164, 7, -164, 7, 164, -7, 164)
 
@@ -97,20 +125,26 @@ position = Vector2(888, 308)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="Este" unique_id=1511358626]
+position = Vector2(0, -7)
 shape = SubResource("Este")
 
 [node name="Dibujo" type="Polygon2D" parent="Este" unique_id=1382449601]
+position = Vector2(0, -7.000004)
+scale = Vector2(1, 0.6585366)
 color = Color(0.31, 0.43, 0.55, 1)
-polygon = PackedVector2Array(-7, -164, 7, -164, 7, 164, -7, 164)
+polygon = PackedVector2Array(-7, -164, -0.43719482, -164, 7, -164, 7, 164, -7, 164)
 
 [node name="MuroNorte" type="StaticBody2D" parent="." unique_id=2017067901]
 position = Vector2(650, 198)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="MuroNorte" unique_id=151811198]
+position = Vector2(0, 31.5)
 shape = SubResource("MuroNorte")
 
 [node name="Dibujo" type="Polygon2D" parent="MuroNorte" unique_id=242991191]
+position = Vector2(0, 31.5)
+scale = Vector2(1, 0.41666666)
 color = Color(0.31, 0.43, 0.55, 1)
 polygon = PackedVector2Array(-10, -54, 10, -54, 10, 54, -10, 54)
 
@@ -119,22 +153,42 @@ position = Vector2(650, 410)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="MuroSur" unique_id=931516221]
+position = Vector2(0, -39.5)
 shape = SubResource("MuroSur")
 
 [node name="Dibujo" type="Polygon2D" parent="MuroSur" unique_id=2125736774]
+position = Vector2(0, -39)
+scale = Vector2(1, 0.3709677)
 color = Color(0.31, 0.43, 0.55, 1)
-polygon = PackedVector2Array(-10, -62, 10, -62, 10, 62, -10, 62)
+polygon = PackedVector2Array(-10, -62, 10, -62, 10, 62, 1.680481, 62.000015, -10, 62)
 
 [node name="Obstaculo" type="StaticBody2D" parent="." unique_id=2020694800]
 position = Vector2(328, 290)
 collision_mask = 0
 
 [node name="Forma" type="CollisionShape2D" parent="Obstaculo" unique_id=1733091628]
+position = Vector2(2, -27.5)
 shape = SubResource("Obstaculo")
 
 [node name="Dibujo" type="Polygon2D" parent="Obstaculo" unique_id=1269462446]
+position = Vector2(1.4999905, -27.500006)
+scale = Vector2(0.24999991, 6.3181806)
 color = Color(0.31, 0.43, 0.55, 1)
-polygon = PackedVector2Array(-78, -11, 78, -11, 78, 11, -78, 11)
+polygon = PackedVector2Array(-78, -11, 0.43774414, -11, 78, -11, 78.00006, -0.13578796, 78, 11, 2, 11, -78, 11)
+
+[node name="Obstaculo2" type="StaticBody2D" parent="." unique_id=672316829]
+position = Vector2(206, 352)
+collision_mask = 0
+
+[node name="Forma" type="CollisionShape2D" parent="Obstaculo2" unique_id=186455415]
+position = Vector2(2, -27.5)
+shape = SubResource("Obstaculo")
+
+[node name="Dibujo" type="Polygon2D" parent="Obstaculo2" unique_id=764095179]
+position = Vector2(1.4999905, -27.500006)
+scale = Vector2(0.24999991, 6.3181806)
+color = Color(0.31, 0.43, 0.55, 1)
+polygon = PackedVector2Array(-78, -11, 0.43774414, -11, 78, -11, 78.00006, -0.13578796, 78, 11, 2, 11, -78, 11)
 
 [node name="Puerta" type="StaticBody2D" parent="." unique_id=633283240]
 position = Vector2(650, 300)
@@ -162,7 +216,6 @@ polygon = PackedVector2Array(-42, -33, 42, -33, 42, 33, -42, 33)
 [node name="Salida" type="Area2D" parent="." unique_id=513709928]
 position = Vector2(793, 300)
 collision_layer = 0
-collision_mask = 2
 
 [node name="Forma" type="CollisionShape2D" parent="Salida" unique_id=497174228]
 shape = SubResource("Salida")
@@ -172,9 +225,8 @@ color = Color(0.15, 0.49, 0.38, 1)
 polygon = PackedVector2Array(-57.5, -49, 57.5, -49, 57.5, 49, -57.5, 49)
 
 [node name="BateriaA" type="Area2D" parent="." unique_id=958769108]
-position = Vector2(190, 210)
+position = Vector2(210, 232)
 collision_layer = 0
-collision_mask = 2
 
 [node name="Forma" type="CollisionShape2D" parent="BateriaA" unique_id=935819607]
 shape = SubResource("BateriaA")
@@ -184,9 +236,8 @@ color = Color(0.99, 0.76, 0.29, 1)
 polygon = PackedVector2Array(-12.5, -18, 12.5, -18, 12.5, 18, -12.5, 18)
 
 [node name="BateriaB" type="Area2D" parent="." unique_id=1806013795]
-position = Vector2(420, 404)
+position = Vector2(329, 367)
 collision_layer = 0
-collision_mask = 2
 
 [node name="Forma" type="CollisionShape2D" parent="BateriaB" unique_id=1522814948]
 shape = SubResource("BateriaB")
@@ -195,9 +246,9 @@ shape = SubResource("BateriaB")
 color = Color(0.99, 0.76, 0.29, 1)
 polygon = PackedVector2Array(-12.5, -18, 12.5, -18, 12.5, 18, -12.5, 18)
 
-[node name="Dron" type="CharacterBody2D" parent="." unique_id=1771910073]
-position = Vector2(525, 174)
-collision_layer = 4
+[node name="Dron" type="CharacterBody2D" parent="." unique_id=1771910073 groups=["dron"]]
+position = Vector2(525, 244)
+motion_mode = 1
 script = ExtResource("3")
 
 [node name="Forma" type="CollisionShape2D" parent="Dron" unique_id=101584414]
@@ -207,17 +258,47 @@ shape = SubResource("Dron")
 color = Color(0.92, 0.53, 0.75, 1)
 polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
 
-[node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404]
+[node name="Dron2" type="CharacterBody2D" parent="." unique_id=1508915753 groups=["dron"]]
+position = Vector2(147, 225)
+motion_mode = 1
+script = ExtResource("3")
+
+[node name="Forma" type="CollisionShape2D" parent="Dron2" unique_id=1617193753]
+shape = SubResource("Dron")
+
+[node name="Dibujo" type="Polygon2D" parent="Dron2" unique_id=320126682]
+color = Color(0.92, 0.53, 0.75, 1)
+polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
+
+[node name="Dron3" type="CharacterBody2D" parent="." unique_id=176183071 groups=["dron"]]
+position = Vector2(276, 363)
+motion_mode = 1
+script = ExtResource("3")
+
+[node name="Forma" type="CollisionShape2D" parent="Dron3" unique_id=1283692636]
+shape = SubResource("Dron")
+
+[node name="Dibujo" type="Polygon2D" parent="Dron3" unique_id=75556028]
+color = Color(0.92, 0.53, 0.75, 1)
+polygon = PackedVector2Array(-14, -12, 14, -12, 14, 12, -14, 12)
+
+[node name="Jugador" type="CharacterBody2D" parent="." unique_id=263229404 groups=["jugador"]]
 position = Vector2(105, 338)
-collision_layer = 2
+collision_layer = 5
+motion_mode = 1
 script = ExtResource("2")
 
-[node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=723240161]
-shape = SubResource("Jugador")
+[node name="Area2D" type="Area2D" parent="Jugador" unique_id=198881522 groups=["jugador"]]
+
+[node name="Forma" type="CollisionShape2D" parent="Jugador/Area2D" unique_id=723240161]
+shape = SubResource("RectangleShape2D_q1sl0")
 
 [node name="Dibujo" type="Polygon2D" parent="Jugador" unique_id=1826988912]
 color = Color(0.55, 0.9, 1, 1)
 polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+
+[node name="Forma" type="CollisionShape2D" parent="Jugador" unique_id=1840567570]
+shape = SubResource("Jugador")
 
 [node name="Titulo" type="Label" parent="." unique_id=1684216046]
 offset_left = 28.0
@@ -255,5 +336,17 @@ offset_top = 487.0
 theme_override_font_sizes/font_size = 18
 text = "La puerta está cerrada."
 
+[node name="GameOver" type="Label" parent="." unique_id=1217108656]
+visible = false
+z_index = 99
+offset_left = 295.0
+offset_top = 274.0
+offset_right = 585.0
+offset_bottom = 319.0
+text = "JUGADOR MUERTO"
+label_settings = SubResource("LabelSettings_6u4tv")
+
 [connection signal="body_entered" from="Sensor" to="." method="_on_sensor_body_entered"]
 [connection signal="body_entered" from="Salida" to="." method="_on_salida_body_entered"]
+[connection signal="body_entered" from="Jugador/Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Jugador/Area2D" to="Jugador" method="_on_area_2d_body_entered"]
