@@ -19,7 +19,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_tree().reload_current_scene()
 
 func _on_sensor_body_entered(cuerpo: Node2D) -> void:
-	activaciones += 1
+	activaciones = 1
 	$Puerta/Forma.set_deferred("disabled", true)
 	$Puerta.hide()
 	$Estado.text = "%s ha activado el sensor." % cuerpo.name
